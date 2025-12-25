@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список пользователей</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center my-4">Пользователи</h1>
+        <div class="container pl-0">
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+            <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+            <div class="row pb-3 pt-3 mb-2 pl-0 ml-0">
+                <div class="col-12 pl-0">
+                    <a class="btn btn-primary" th:href="@{/users/create}">Добавить пользователя</a>
+                </div>
+            </div>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="text-center">ID</th>
+                    <th class="text-center">User Name</th>
+                    <th class="text-center">Firs Name</th>
+                    <th class="text-center">Last Name</th>
+                    <th class="text-center">Email</th>
+                </tr>
+            </thead>
+            <tboby>
+                <tr th:each="user, iterStat : ${users}">
+                    <td th:text="${user.id}"></td>
+                    <td th:text="${user.userName}"></td>
+                    <td th:text="${user.firstName}"></td>
+                    <td th:text="${user.lastName}"></td>
+                    <td th:text="${user.email}"></td>
+                    <td style="white-space: nowrap">
+                        <a class="btn btn-primary btn-sm"
+                           th:href="@{/users/edit/{id}(id=${user.id})}">
+                            Редакт.
+                        </a>
+                        <a class="btn btn-danger btn-sm"
+                           th:href="@{/users/delete/{id}(id=${user.id})}"
+                            onclick="return confirm('Вы действительно хотите удалить запись?')">
+                            Удалить
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${users.size() == 0}">
+                    <td colspan="5" class="text-center">Нет записей...</td>
+                </tr>
+            </tboby>
+        </table>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
